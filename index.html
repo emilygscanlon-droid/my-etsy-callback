@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Code Page</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 0 auto; padding: 1.5rem; line-height: 1.5; color: #222; background: #fff; }
+  .label { font-weight: bold; margin: 1rem 0 0.25rem; }
+  .box { border: 2px solid #555; border-radius: 6px; padding: 0.75rem; min-height: 1.5em; font-family: monospace; overflow-wrap: anywhere; user-select: all; }
+  [hidden] { display: none; }
+  footer { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Your Code Page</h1>
+
+<div id="codeArea" hidden>
+  <p>Code received.</p>
+  <div class="label">Your code</div>
+  <div class="box" id="code"></div>
+  <div class="label">State</div>
+  <div class="box" id="state"></div>
+</div>
+
+<div id="errorArea" hidden>
+  <div class="label">Error</div>
+  <div class="box" id="error"></div>
+  <div id="detailsArea" hidden>
+    <div class="label">Details</div>
+    <div class="box" id="details"></div>
+  </div>
+</div>
+
+<p id="noneArea" hidden>No code received. This is normal if you opened this page directly.</p>
+
+<footer>This page stores nothing and sends nothing anywhere. Copy the code above back to Claude. It works once and expires in a few minutes.</footer>
+
+<script>
+  var params = new URLSearchParams(window.location.search);
+  function read(name) { return (params.get(name) || "").slice(0, 2000); }
+  function show(id) { document.getElementById(id).hidden = false; }
+  function put(id, value) { document.getElementById(id).textContent = value; }
+
+  var code = read("code");
+  var state = read("state");
+  var error = read("error");
+  var details = read("error_description");
+
+  if (code) { put("code", code); put("state", state); show("codeArea"); }
+  if (error) {
+    put("error", error);
+    show("errorArea");
+    if (details) { put("details", details); show("detailsArea"); }
+  }
+  if (!code && !error) { show("noneArea"); }
+</script>
+</body>
+</html>
